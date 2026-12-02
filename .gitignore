@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv
+
+# Configuration
+.env
+
+# Databases (generated artifacts)
+database.db
+mentoring.db
+
+TODO.md

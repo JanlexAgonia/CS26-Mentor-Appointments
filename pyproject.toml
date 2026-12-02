@@ -1,0 +1,23 @@
+[project]
+name = "Mentee_Appointments"
+version = "v0.1.0"
+description = "CS26 Final Project - Mentee Monitoring"
+readme = "README.md"
+authors = [
+    { name = "avg.gamer", email = "avg.gamer@proton.me" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy>=2.1.8",
+    "typer>=0.29.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = false
+
+[tool.basedpyright]
+reportUninitializedInstanceVariable = false
