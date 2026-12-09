@@ -9,8 +9,8 @@ class Base(DeclarativeBase):
 
 
 class Student(Base):
-    __tablename__ = "student"  # pyright: ignore[reportUnannotatedClassAttribute]
-    __table_args__ = (  # pyright: ignore[reportAny]
+    __tablename__ = "student"  
+    __table_args__ = (  
         CheckConstraint(
             "length(student_id) = 6 AND student_id NOT GLOB '*[^0-9]*'",
             name="student_id_format",
@@ -27,7 +27,7 @@ class Student(Base):
 
 
 class MentorProfile(Base):
-    __tablename__ = "mentor_profile"  # pyright: ignore[reportUnannotatedClassAttribute]
+    __tablename__ = "mentor_profile"  
     id: Mapped[int] = mapped_column(primary_key=True)
     student_pk: Mapped[int] = mapped_column(ForeignKey("student.id"), unique=True)
     status: Mapped[str] = mapped_column(default="active")
@@ -41,25 +41,22 @@ class MentorProfile(Base):
     )
 
 
-mentor_student = aliased(Student)
-
-
 class MentorSpecialization(Base):
-    __tablename__ = "mentor_subject"  # pyright: ignore[reportUnannotatedClassAttribute]
+    __tablename__ = "mentor_subject" 
     id: Mapped[int] = mapped_column(primary_key=True)
     mentor_profile_id: Mapped[int] = mapped_column(ForeignKey("mentor_profile.id"))
     specialization: Mapped[str]
 
 
 class MentorAvailability(Base):
-    __tablename__ = "mentor_availability"  # pyright: ignore[reportUnannotatedClassAttribute]
+    __tablename__ = "mentor_availability"  
     __table_args__ = (
         CheckConstraint("weekday BETWEEN 0 AND 6", name="availability_weekday"),
         CheckConstraint("end_time > start_time", name="availability_time_order"),
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     mentor_profile_id: Mapped[int] = mapped_column(ForeignKey("mentor_profile.id"))
-    weekday: Mapped[int]  # 0 = Monday, matching Python's date.weekday()
+    weekday: Mapped[int]  
     start_time: Mapped[time]
     end_time: Mapped[time]
 
@@ -76,8 +73,12 @@ class Appointment(Base):
     mentor_id: Mapped[int] = mapped_column(ForeignKey(MentorProfile.id))
     student_id: Mapped[int] = mapped_column(ForeignKey("student.id"))
     subject: Mapped[str] = mapped_column(String)
-    scheduled_at: Mapped[datetime] = mapped_column(DateTime)  # naive UTC
+    scheduled_at: Mapped[datetime] = mapped_column(DateTime)  
     status: Mapped[str] = mapped_column(String, default="scheduled")
 
     mentor: Mapped["MentorProfile"] = relationship()
     student: Mapped["Student"] = relationship()
+
+
+
+mentor_student = aliased(Student)

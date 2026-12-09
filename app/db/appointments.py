@@ -117,7 +117,7 @@ def list_appointments(
             .where(
                 or_(
                     Appointment.student_id == student.id,
-                    mentor_student.student_id == student.id,
+                    mentor_student.id == student.id
                 ),
                 Appointment.status == "scheduled",
                 Appointment.scheduled_at > now_utc,
